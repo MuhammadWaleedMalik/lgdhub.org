@@ -7,9 +7,9 @@ const PackageSchema = new mongoose.Schema({
   billing: { type: String, enum: ['monthly', 'annual'], required: true },
   price: { type: Number, required: true },
   status: { type: String, enum: ['active', 'seized', 'cancelled'], default: 'active' },
-  cardHolder: { type: String, required: true },
-  cardLast4: { type: String, required: true },
-  cardExpiry: { type: String, required: true },
+  cardHolder: { type: String, select: false },
+  cardLast4: { type: String, select: false },
+  cardExpiry: { type: String, select: false },
   createdAt: { type: Date, default: Date.now },
 });
 

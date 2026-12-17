@@ -26,10 +26,10 @@ function CheckoutForm() {
   const details = planDetails[plan] || planDetails.basic;
   const IconComponent = details.icon;
 
-  const [cardHolder, setCardHolder] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvv, setCardCvv] = useState("");
+  
+  
+  
+  
   const [submitting, setSubmitting] = useState(false);
 
   if (!loading && !isLoggedIn) {
@@ -39,14 +39,8 @@ function CheckoutForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cardHolder || !cardNumber || !cardExpiry || !cardCvv) {
-      toast.error("Please fill in all card details");
-      return;
-    }
-    if (cardNumber.replace(/\s/g, "").length < 16) {
-      toast.error("Please enter a valid card number");
-      return;
-    }
+    
+    
     setSubmitting(true);
     try {
       const res = await fetch("/api/packages", {
@@ -55,14 +49,7 @@ function CheckoutForm() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          planName: plan,
-          billing,
-          price: parseInt(price),
-          cardHolder,
-          cardNumber: cardNumber.replace(/\s/g, ""),
-          cardExpiry,
-        }),
+        body: JSON.stringify({ planName: plan, billing }),
       });
       const data = await res.json();
       if (data.success) {
@@ -132,7 +119,7 @@ function CheckoutForm() {
               </div>
               <div className="mt-4 p-4 rounded-xl bg-white/5 border border-white/10">
                 <p className="text-[11px] text-gray-500 font-medium leading-relaxed">
-                  🔒 <span className="text-gray-400">Test Mode</span> — This is a demo checkout. No real charges will be made. Use any test card number (e.g., 4242 4242 4242 4242).
+                  🔒 <span className="text-gray-400">Test Mode</span> — This is a demo checkout. No real charges will be made.
                 </p>
               </div>
             </div>
@@ -140,64 +127,9 @@ function CheckoutForm() {
             {/* Payment Form */}
             <div className="md:col-span-3">
               <form onSubmit={handleSubmit} className="bg-[#111] rounded-2xl border border-white/10 p-6 space-y-5">
-                <h2 className="text-lg font-bold text-white mb-1">Payment Details</h2>
-                <p className="text-xs text-gray-500 mb-4">Enter your card information below.</p>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-1.5">Cardholder Name</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500"><FaUser /></span>
-                    <input type="text" required value={cardHolder} onChange={(e) => setCardHolder(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 text-white placeholder:text-gray-600"
-                      placeholder="John Doe" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-1.5">Card Number</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500"><FaCreditCard /></span>
-                    <input type="text" required maxLength={19} value={cardNumber}
-                      onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 text-white placeholder:text-gray-600 tracking-widest"
-                      placeholder="4242 4242 4242 4242" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-1.5">Expiry Date</label>
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500"><FaCalendarAlt /></span>
-                      <input type="text" required maxLength={5} value={cardExpiry}
-                        onChange={(e) => {
-                          let v = e.target.value.replace(/[^0-9]/g, "");
-                          if (v.length >= 2) v = v.substring(0, 2) + "/" + v.substring(2);
-                          setCardExpiry(v);
-                        }}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 text-white placeholder:text-gray-600"
-                        placeholder="MM/YY" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase text-gray-400 tracking-wider mb-1.5">CVV</label>
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500"><FaLock /></span>
-                      <input type="text" required maxLength={4} value={cardCvv}
-                        onChange={(e) => setCardCvv(e.target.value.replace(/[^0-9]/g, ""))}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm font-semibold focus:outline-none focus:border-emerald-500 text-white placeholder:text-gray-600"
-                        placeholder="•••" />
-                    </div>
-                  </div>
-                </div>
-
+                <p role="note">Demo checkout. No payment will be charged.</p>
                 <button type="submit" disabled={submitting}
-                  className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white py-3.5 rounded-xl font-bold text-sm tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-900/40 disabled:opacity-60 mt-2">
-                  {submitting ? <FaSpinner className="animate-spin" /> : <FaLock className="text-xs" />}
-                  {submitting ? "Processing..." : `Pay $${price}/mo — Subscribe`}
-                </button>
-
-                <p className="text-[11px] text-gray-600 text-center">Your payment is encrypted and secure.</p>
+                  className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white py-3.5 rounded-xl font-bold text-sm tracking-wide uppercase transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-900/40 disabled:opacity-60 mt-2">Confirm demo checkout</button>
               </form>
             </div>
           </div>

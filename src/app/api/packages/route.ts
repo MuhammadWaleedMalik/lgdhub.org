@@ -15,13 +15,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
     }
 
-    const { planName, billing, price, cardHolder, cardNumber, cardExpiry } = await req.json();
+    const { planName, billing } = await req.json();
 
-    if (!planName || !billing || !price || !cardHolder || !cardNumber || !cardExpiry) {
-      return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
+    if (typeof planName !== "string" || !planName || !["monthly", "yearly", "annually", "annual"].includes(billing)) {
+      return NextResponse.json({ error: "Choose a valid package" }, { status: 400 });
     }
 
-    const cardLast4 = cardNumber.slice(-4);
+    
 
     await dbConnect();
 
@@ -30,10 +30,7 @@ export async function POST(req: NextRequest) {
       userEmail: decoded.email,
       planName,
       billing,
-      price,
-      cardHolder,
-      cardLast4,
-      cardExpiry,
+      price: 0
     });
 
     return NextResponse.json({ success: true, package: pkg });
