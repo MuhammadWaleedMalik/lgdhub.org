@@ -65,7 +65,7 @@ export default function PrivacyPolicy() {
             4. Contact Our Compliance Team
           </h2>
           <p>
-            If you have questions about this policy, or wish to update or delete your corporate information from our active databases, please email us at <a href="mailto:lgdhub@info.com" className="text-primary hover:underline font-bold">lgdhub@info.com</a>.
+            If you have questions about this policy, or wish to update or delete your corporate information from our active databases, please email us at <a href="mailto:contact@lgdhub.invalid" className="text-primary hover:underline font-bold">contact@lgdhub.invalid</a>.
           </p>
         </div>
 

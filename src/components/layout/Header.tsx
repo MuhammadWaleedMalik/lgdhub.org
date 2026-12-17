@@ -42,11 +42,11 @@ export default function Header() {
       <div className="w-full bg-[#053d2b] text-white py-2 text-xs md:text-[13px] border-b border-[#043324]/50">
         <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between">
           <a
-            href="mailto:lgdhub@info.com"
+            href="mailto:contact@lgdhub.invalid"
             className="flex items-center gap-2 hover:text-emerald-300 transition-colors font-medium"
           >
             <FaEnvelope className="text-[13px]" />
-            <span>lgdhub@info.com</span>
+            <span>contact@lgdhub.invalid</span>
           </a>
           <div className="flex items-center gap-4 text-gray-200">
             <Link href="/api-docs" className="hover:text-white transition-colors font-medium">

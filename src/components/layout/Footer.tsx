@@ -69,7 +69,7 @@ export default function Footer() {
               <p>JERSEY CITY, NEW JERSEY</p>
               <p>Zip Code : 07307</p>
               <p>
-                Email : <a href="mailto:lgdhub@info.com" className="hover:text-white transition-colors">lgdhub@info.com</a>
+                Email : <a href="mailto:contact@lgdhub.invalid" className="hover:text-white transition-colors">contact@lgdhub.invalid</a>
               </p>
               <p>
                 Contact No : <a href="tel:12345678" className="hover:text-white transition-colors">12345678 (FOR USA)</a>
