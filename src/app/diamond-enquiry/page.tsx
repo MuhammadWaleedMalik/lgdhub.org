@@ -355,7 +355,7 @@ export default function DiamondEnquiryPage() {
         {/* Footer note */}
         <p className="text-center text-gray-600 text-xs mt-6">
           Questions? Contact us at{" "}
-          <a href="mailto:sales@lgdtrade.com" className="text-emerald-400 hover:underline">sales@lgdtrade.com</a>
+          <a href="mailto:lgdhub@info.com" className="text-emerald-400 hover:underline">lgdhub@info.com</a>
         </p>
       </div>
     </div>

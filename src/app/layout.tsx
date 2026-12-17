@@ -17,7 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LgdHub | Global Lab Grown Diamond B2B Marketplace",
+  icons: {"icon":"/lgdhub.png"},
+
+  title: "lgdhub",
   description: "LgdHub is the leading global B2B digital marketplace for the lab-grown diamond industry. Trade CVD & HPHT diamonds with verified merchants commission-free.",
   keywords: "lab grown diamonds, B2B diamond market, CVD diamonds, HPHT diamonds, wholesale diamonds, diamond traders, LgdHub, lgd trade",
   openGraph: {
