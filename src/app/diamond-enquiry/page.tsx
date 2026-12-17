@@ -25,7 +25,8 @@ const types = ["CVD", "HPHT", "Both (CVD & HPHT)"];
 const quantities = ["1-5 carats", "5-20 carats", "20-50 carats", "50-100 carats", "100+ carats", "Custom"];
 
 export default function DiamondEnquiryPage() {
-  const { isLoggedIn, userEmail } = useAuth();
+  const { isLoggedIn, user } = useAuth();
+  const userEmail = user?.email;
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
