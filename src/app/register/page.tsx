@@ -99,7 +99,7 @@ export default function RegisterPage() {
                 <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400"><FaEnvelope /></span>
                 <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-3.5 py-2.5 text-[14px] font-semibold focus:outline-none focus:border-[#08543B] text-gray-700"
-                  placeholder="john@company.com" />
+                  placeholder="Email address" />
               </div>
             </div>
             <div>

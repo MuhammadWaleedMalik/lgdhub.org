@@ -122,15 +122,15 @@ export default function HomePage() {
         <section className="what-is-section">
           <div className="container">
             <div className="section-header">
-              <h2>What is LGDTrade.com</h2>
-              <p>LGD Trade is the most trusted diamond trading platform for lab grown diamonds. We bring licensed traders and retailors together at one place from all around the world. Thousands of buyers and traders visit LGD trade daily for their diamond requirements. We have a constantly changing certified lab grown diamonds inventory for immediate purchase.</p>
+              <h2>What is LGDHub?</h2>
+              <p>LGDHub lists lab-grown diamonds and lets shoppers compare stone specifications before contacting a supplier.</p>
             </div>
             <div className="features-grid">
               <div className="feature-card">
                 <div className="feature-icon">
                   <img src="https://www.lgdtrade.com/assets/FrontEnd/images/what-is-lgd-trade-icon1.png" alt="icon" />
                 </div>
-                <p>It is one of the largest diamond business trade platform globally</p>
+                <p>Browse lab-grown listings by shape, grade, and size.</p>
               </div>
               <div className="feature-card">
                 <div className="feature-icon">
